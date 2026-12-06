@@ -4,4 +4,8 @@ public class DSLR extends Equipment {
         super(id, name, dailyRate, status);
     }
 
+    @Override
+    public double calculateFee(int days) {
+        return getDailyRate() * days;
+    }
 }
