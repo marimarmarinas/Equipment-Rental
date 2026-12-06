@@ -49,4 +49,8 @@ public class Equipment {
         System.out.println("Daily Rate: " + dailyRate);
         System.out.println("Status: " + status);
     }
+
+     public double calculateFee(int days) {
+        return dailyRate * days;
+    }
 }
