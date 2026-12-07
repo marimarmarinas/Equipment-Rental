@@ -1,4 +1,4 @@
-public class Equipment {
+public abstract class Equipment {
     private String id;
     private String name;
     private double dailyRate;
@@ -50,7 +50,6 @@ public class Equipment {
         System.out.println("Status: " + status);
     }
 
-     public double calculateFee(int days) {
-        return dailyRate * days;
-    }
+     public abstract double calculateFee(int days);
+    
 }
