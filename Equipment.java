@@ -1,4 +1,4 @@
-public abstract class Equipment {
+public abstract class Equipment implements Rentable {
     private String id;
     private String name;
     private double dailyRate;
@@ -51,5 +51,17 @@ public abstract class Equipment {
     }
 
      public abstract double calculateFee(int days);
-    
+
+     
+     @Override
+    public void rent(int days) {
+        if (status.equals("Available")) {
+            status = "Rented";
+        }
+    }
+
+    @Override
+    public void returnItem() {
+        status = "Available";
+    }
 }
