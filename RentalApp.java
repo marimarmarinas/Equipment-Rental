@@ -1,4 +1,5 @@
 
+
 import java.util.Scanner;
 
 public class RentalApp {
@@ -59,23 +60,24 @@ public class RentalApp {
     public static void viewEquipment() {
 
         System.out.println("\n========================================");
-    System.out.println("              CAMERA LIST");
-    System.out.println("========================================");
-    System.out.println("ID      NAME                  DAILY RATE    STATUS");
-    System.out.println("---------------------------------------------------");
+        System.out.println("              CAMERA LIST");
+        System.out.println("========================================");
+        System.out.println("ID      NAME                  DAILY RATE    STATUS");
+        System.out.println("---------------------------------------------------");
 
-    for (int i = 0; i < cameras.length; i++) {
+        for (int i = 0; i < cameras.length; i++) {
 
-        System.out.println(String.format("%-8s%-22s%-14s%s",
-            cameras[i].getId(),
-            cameras[i].getName(),
-            cameras[i].getDailyRate(),
-            cameras[i].getStatus()
-        ));
+            System.out.println(String.format("%-8s%-22s%-14.2f%s",
+                cameras[i].getId(),
+                cameras[i].getName(),
+                cameras[i].getDailyRate(),
+                cameras[i].getStatus()
+            ));
+        }
+
+        System.out.println("---------------------------------------------------");
     }
 
-    System.out.println("---------------------------------------------------");
-}
     public static void rentEquipment() {
 
         System.out.println("\n========================================");
@@ -120,9 +122,12 @@ public class RentalApp {
                 return;
             }
 
-            selected.rent(days);
-
+            double rentalFee = selected.getDailyRate() * days;
             double totalFee = selected.calculateFee(days);
+            double additionalCharge = totalFee - rentalFee;
+
+            Rentable rentable = selected;
+            rentable.rent(days);
 
             System.out.println("\n========================================");
             System.out.println("           RENTAL SUMMARY");
@@ -130,8 +135,10 @@ public class RentalApp {
             System.out.println("Equipment ID: " + selected.getId());
             System.out.println("Equipment Name: " + selected.getName());
             System.out.println("Number of Days: " + days);
-            System.out.println("Daily Rate: " + selected.getDailyRate());
-            System.out.println("Total Fee: " + totalFee);
+            System.out.println("Daily Rate: PHP " + String.format("%.2f", selected.getDailyRate()));
+            System.out.println("Rental Fee: PHP " + String.format("%.2f", rentalFee));
+            System.out.println("Additional Charge: PHP " + String.format("%.2f", additionalCharge));
+            System.out.println("Total Fee: PHP " + String.format("%.2f", totalFee));
             System.out.println("Status: " + selected.getStatus());
             System.out.println("========================================");
 
