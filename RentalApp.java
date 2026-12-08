@@ -15,34 +15,131 @@ public class RentalApp {
 
     public static void main(String[] args) {
 
-        int choice;
+        int choice = 0;
 
-        do {
-            System.out.println("\n===== CAMERA RENTAL SYSTEM =====");
-            System.out.println("[1] View Cameras");
-            System.out.println("[2] Rent Camera");
-            System.out.println("[0] Exit");
-            System.out.print("Enter your choice: ");
+        while (choice != 3) {
 
-            choice = input.nextInt();
+            System.out.println("\n========================================");
+            System.out.println("       CAMERA RENTAL SYSTEM");
+            System.out.println("========================================");
+            System.out.println("1. View Equipment");
+            System.out.println("2. Rent Equipment");
+            System.out.println("3. Exit");
+            System.out.println("========================================");
+            System.out.print("Enter choice: ");
 
-            switch (choice) {
-                case 1:
-                    System.out.println("View Cameras feature will be added.");
-                    break;
+            if (input.hasNextInt()) {
 
-                case 2:
-                    System.out.println("Rent Camera feature will be added.");
-                    break;
+                choice = input.nextInt();
+                input.nextLine();
 
-                case 0:
-                    System.out.println("Thank you for using our system!");
-                    break;
+                if (choice == 1) {
+                    viewEquipment();
+                }
+                else if (choice == 2) {
+                    rentEquipment();
+                }
+                else if (choice == 3) {
+                    System.out.println("Thank you for using Camera Rental System!");
+                }
+                else {
+                    System.out.println("Error: Invalid menu choice.");
+                }
 
-                default:
-                    System.out.println("Invalid choice!");
+            } else {
+
+                System.out.println("Error: Please enter a valid number.");
+                input.nextLine();
+            }
+        }
+
+        input.close();
+    }
+
+    public static void viewEquipment() {
+
+        System.out.println("\n========================================");
+        System.out.println("              CAMERA LIST");
+        System.out.println("========================================");
+        System.out.println("ID      NAME                  DAILY RATE    STATUS");
+        System.out.println("---------------------------------------------------");
+
+        for (int i = 0; i < cameras.length; i++) {
+
+            System.out.println(
+                cameras[i].getId() + "    " +
+                cameras[i].getName() + "    " +
+                cameras[i].getDailyRate() + "    " +
+                cameras[i].getStatus()
+            );
+        }
+
+        System.out.println("---------------------------------------------------");
+    }
+
+    public static void rentEquipment() {
+
+        System.out.println("\n========================================");
+        System.out.println("             RENT EQUIPMENT");
+        System.out.println("========================================");
+
+        System.out.print("Enter Equipment ID: ");
+        String id = input.nextLine();
+
+        Equipment selected = null;
+
+        for (int i = 0; i < cameras.length; i++) {
+
+            if (cameras[i].getId().equalsIgnoreCase(id)) {
+                selected = cameras[i];
+                break;
+            }
+        }
+
+        if (selected == null) {
+
+            System.out.println("Error: Equipment ID not found.");
+            return;
+        }
+
+        if (selected.getStatus().equals("Rented")) {
+
+            System.out.println("Error: This equipment is already rented.");
+            return;
+        }
+
+        System.out.print("Enter number of days: ");
+
+        if (input.hasNextInt()) {
+
+            int days = input.nextInt();
+            input.nextLine();
+
+            if (days < 1) {
+
+                System.out.println("Error: Number of days must be at least 1.");
+                return;
             }
 
-        } while (choice != 0);
+            selected.rent(days);
+
+            double totalFee = selected.calculateFee(days);
+
+            System.out.println("\n========================================");
+            System.out.println("           RENTAL SUMMARY");
+            System.out.println("========================================");
+            System.out.println("Equipment ID: " + selected.getId());
+            System.out.println("Equipment Name: " + selected.getName());
+            System.out.println("Number of Days: " + days);
+            System.out.println("Daily Rate: " + selected.getDailyRate());
+            System.out.println("Total Fee: " + totalFee);
+            System.out.println("Status: " + selected.getStatus());
+            System.out.println("========================================");
+
+        } else {
+
+            System.out.println("Error: Please enter a valid number.");
+            input.nextLine();
+        }
     }
 }
