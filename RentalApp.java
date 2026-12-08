@@ -59,24 +59,23 @@ public class RentalApp {
     public static void viewEquipment() {
 
         System.out.println("\n========================================");
-        System.out.println("              CAMERA LIST");
-        System.out.println("========================================");
-        System.out.println("ID      NAME                  DAILY RATE    STATUS");
-        System.out.println("---------------------------------------------------");
+    System.out.println("              CAMERA LIST");
+    System.out.println("========================================");
+    System.out.println("ID      NAME                  DAILY RATE    STATUS");
+    System.out.println("---------------------------------------------------");
 
-        for (int i = 0; i < cameras.length; i++) {
+    for (int i = 0; i < cameras.length; i++) {
 
-            System.out.println(
-                cameras[i].getId() + "    " +
-                cameras[i].getName() + "    " +
-                cameras[i].getDailyRate() + "    " +
-                cameras[i].getStatus()
-            );
-        }
-
-        System.out.println("---------------------------------------------------");
+        System.out.println(String.format("%-8s%-22s%-14s%s",
+            cameras[i].getId(),
+            cameras[i].getName(),
+            cameras[i].getDailyRate(),
+            cameras[i].getStatus()
+        ));
     }
 
+    System.out.println("---------------------------------------------------");
+}
     public static void rentEquipment() {
 
         System.out.println("\n========================================");
