@@ -84,68 +84,70 @@ public class RentalApp {
         System.out.println("             RENT EQUIPMENT");
         System.out.println("========================================");
 
-        System.out.print("Enter Equipment ID: ");
-        String id = input.nextLine();
+        while (true) {
 
-        Equipment selected = null;
+            System.out.print("Enter Equipment ID: ");
+            String id = input.nextLine();
 
-        for (int i = 0; i < cameras.length; i++) {
+            Equipment selected = null;
 
-            if (cameras[i].getId().equalsIgnoreCase(id)) {
-                selected = cameras[i];
+            for (int i = 0; i < cameras.length; i++) {
+
+                if (cameras[i].getId().equalsIgnoreCase(id)) {
+                    selected = cameras[i];
+                    break;
+                }
+            }
+
+            if (selected == null) {
+                System.out.println("Error: Equipment ID not found.");
+                continue;
+            }
+
+            if (selected.getStatus().equals("Rented")) {
+                System.out.println("Error: This equipment is already rented.");
+                continue;
+            }
+
+            System.out.print("Enter number of days: ");
+
+            if (input.hasNextInt()) {
+
+                int days = input.nextInt();
+                input.nextLine();
+
+                if (days < 1) {
+                    System.out.println("Error: Number of days must be at least 1.");
+                    continue;
+                }
+
+                double rentalFee = selected.getDailyRate() * days;
+                double totalFee = selected.calculateFee(days);
+                double additionalCharge = totalFee - rentalFee;
+
+                Rentable rentable = selected;
+                rentable.rent(days);
+
+                System.out.println("\n========================================");
+                System.out.println("           RENTAL SUMMARY");
+                System.out.println("========================================");
+                System.out.println("Equipment ID: " + selected.getId());
+                System.out.println("Equipment Name: " + selected.getName());
+                System.out.println("Number of Days: " + days);
+                System.out.println("Daily Rate: PHP " + String.format("%.2f", selected.getDailyRate()));
+                System.out.println("Rental Fee: PHP " + String.format("%.2f", rentalFee));
+                System.out.println("Additional Charge: PHP " + String.format("%.2f", additionalCharge));
+                System.out.println("Total Fee: PHP " + String.format("%.2f", totalFee));
+                System.out.println("Status: " + selected.getStatus());
+                System.out.println("========================================");
+
                 break;
+
+            } else {
+
+                System.out.println("Error: Please enter a valid number.");
+                input.nextLine();
             }
-        }
-
-        if (selected == null) {
-
-            System.out.println("Error: Equipment ID not found.");
-            return;
-        }
-
-        if (selected.getStatus().equals("Rented")) {
-
-            System.out.println("Error: This equipment is already rented.");
-            return;
-        }
-
-        System.out.print("Enter number of days: ");
-
-        if (input.hasNextInt()) {
-
-            int days = input.nextInt();
-            input.nextLine();
-
-            if (days < 1) {
-
-                System.out.println("Error: Number of days must be at least 1.");
-                return;
-            }
-
-            double rentalFee = selected.getDailyRate() * days;
-            double totalFee = selected.calculateFee(days);
-            double additionalCharge = totalFee - rentalFee;
-
-            Rentable rentable = selected;
-            rentable.rent(days);
-
-            System.out.println("\n========================================");
-            System.out.println("           RENTAL SUMMARY");
-            System.out.println("========================================");
-            System.out.println("Equipment ID: " + selected.getId());
-            System.out.println("Equipment Name: " + selected.getName());
-            System.out.println("Number of Days: " + days);
-            System.out.println("Daily Rate: PHP " + String.format("%.2f", selected.getDailyRate()));
-            System.out.println("Rental Fee: PHP " + String.format("%.2f", rentalFee));
-            System.out.println("Additional Charge: PHP " + String.format("%.2f", additionalCharge));
-            System.out.println("Total Fee: PHP " + String.format("%.2f", totalFee));
-            System.out.println("Status: " + selected.getStatus());
-            System.out.println("========================================");
-
-        } else {
-
-            System.out.println("Error: Please enter a valid number.");
-            input.nextLine();
         }
     }
 }
