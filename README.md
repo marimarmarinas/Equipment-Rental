@@ -26,3 +26,8 @@ Rentable – Interface for rental operations.
 DSLR – Handles DSLR camera rental fees.
 Mirrorless – Handles Mirrorless camera rental fees.
 RentalApp – Main class that runs the system.
+
+
+## CLASS DIAGRAM – CAMERA RENTAL SYSTEM
+
+![Class Diagram](ClassDiagram.png)
